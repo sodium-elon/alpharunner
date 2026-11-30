@@ -27,14 +27,14 @@ commands as part of dependency validation.
 - ESLint 10 requires intentional error boundaries. `SanitizedError` discards
   potentially secret-bearing causes; tests assert that upstream secrets and causes
   are not retained. Do not fix lint by attaching raw environment/Garmin errors.
-- November 29 registry and strict-resolution checks select Query/devtools 5.108.4,
-  lucide-react 1.82.0, and simple-icons 16.38.1. The newest TanStack Start 1.170.0
-  (and its required transitive chain), lucide-react 1.83.0, and simple-icons 16.39.0
-  still fail the unchanged 1440-minute release-age policy. Retain Start 1.169.7
-  and the highest mature stable versions until their replacements mature; query
-  publication times and retry strict resolution every daily run. These are
-  time-bounded holds, not permanent exclusions. TypeScript 6.0.3 remains the
-  highest stable compiler admitted by typescript-eslint 8.74.0's `<6.1.0` peer.
+- November 30 registry and strict-resolution checks admit TanStack Start 1.170.0,
+  lucide-react 1.83.0, and simple-icons 16.39.0 under the unchanged 1440-minute
+  release-age policy. lucide-react 1.84.0, postgres 4.2.0, and recharts 3.11.3
+  remain too young; retain their highest mature stable versions (1.83.0, 4.1.1,
+  and 3.11.2 respectively). Query publication times and retry strict resolution
+  every daily run. These are time-bounded holds, not permanent exclusions.
+  TypeScript 6.0.3 remains the highest stable compiler admitted by the freshly
+  queried typescript-eslint 8.74.0 `<6.1.0` peer; revisit when that range widens.
   Never add age exemptions to make an update succeed. Keep original `allowBuilds`
   and release-age policy; review any automatic pnpm policy edits before accepting
   a lockfile.
