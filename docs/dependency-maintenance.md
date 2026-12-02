@@ -27,13 +27,14 @@ commands as part of dependency validation.
 - ESLint 10 requires intentional error boundaries. `SanitizedError` discards
   potentially secret-bearing causes; tests assert that upstream secrets and causes
   are not retained. Do not fix lint by attaching raw environment/Garmin errors.
-- December 1 registry and strict-resolution checks admit lucide-react 1.84.0,
-  postgres 4.2.0, and recharts 3.11.3 under the unchanged 1440-minute release-age
-  policy. These replace the November 30 time-bounded holds. tailwind-merge 3.7.2
-  was published November 30 at 23:17 UTC and still fails strict release-age
-  resolution; retain the highest mature stable version, 3.7.1. Query publication
-  times and retry strict resolution every daily run, including this held package.
-  This is a time-bounded hold, not a permanent exclusion.
+- December 2 registry and strict-resolution checks admit tailwind-merge 3.7.2
+  under the unchanged 1440-minute release-age policy, replacing the December 1
+  time-bounded hold. The newest stable 3.7.3 was published December 1 at 22:37 UTC
+  and is not yet mature. lucide-react 1.85.0, globals 17.15.0, Storybook 11.0.0
+  (including its React/Vite adapter), and Vite 8.4.1 are also younger than 1440
+  minutes at this check. Storybook 10.6.10 is likewise too young; retain 10.6.9.
+  Query publication times and retry strict resolution every daily run, including
+  these held packages. These are time-bounded holds, not permanent exclusions.
   TypeScript 6.0.3 remains the highest stable compiler admitted by the freshly
   queried typescript-eslint 8.74.0 `<6.1.0` peer; revisit when that range widens.
   Never add age exemptions to make an update succeed. Keep original `allowBuilds`
