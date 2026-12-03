@@ -6,7 +6,7 @@ import {
 import type { Register } from '@tanstack/react-router'
 import { initializeMockServer } from './mocks/setup'
 
-initializeMockServer()
+await initializeMockServer()
 
 const fetch = createStartHandler(defaultStreamHandler)
 

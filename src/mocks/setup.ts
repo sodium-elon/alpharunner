@@ -1,22 +1,35 @@
 import { isMockMode } from './data'
-import { mockServer } from './server'
+import type { mockServer } from './server'
 
 type MockGlobalState = typeof globalThis & {
-  __mswListening?: boolean
+  __mswInitialization?: Promise<void>
+  __mswServer?: typeof mockServer
 }
 
-// Called once at server startup — patches Node.js fetch so MSW intercepts requests
-// globalThis guard prevents double-start when Vite HMR re-evaluates this module
-export function initializeMockServer() {
+// Keep the in-flight promise across HMR and await interception before serving requests.
+// Importing MSW itself is unsafe in a production bundle when mocks are disabled.
+export async function initializeMockServer() {
   if (!isMockMode()) return
-
-  const mockGlobal = globalThis as MockGlobalState
-
-  if (mockGlobal.__mswListening) return
-  mockGlobal.__mswListening = true
-  mockServer.listen({ onUnhandledFrame: 'warn' })
+  const state = globalThis as MockGlobalState
+  if (!state.__mswInitialization) {
+    state.__mswInitialization = import('./server').then(({ mockServer: server }) => {
+      server.listen({ onUnhandledFrame: 'warn' })
+      state.__mswServer = server
+    }).catch((error: unknown) => {
+      delete state.__mswInitialization
+      throw error
+    })
+  }
+  await state.__mswInitialization
 }
 
-export function closeMockServer() {
-  mockServer.close()
+export async function closeMockServer() {
+  const state = globalThis as MockGlobalState
+  try {
+    await state.__mswInitialization
+    state.__mswServer?.close()
+  } finally {
+    delete state.__mswServer
+    delete state.__mswInitialization
+  }
 }
