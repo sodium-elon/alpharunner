@@ -2,7 +2,9 @@
 # GitHub currently cannot detect dependencies in pnpm 12 two-document locks.
 # Keep that security-coverage gap explicit until upstream supports the format;
 # do not change the pinned manager, lock format, or supply-chain policy to hide it.
-# Bot PRs require human review and isolated gates, not automatic merge/deploy.
+# Verified Dependabot patch/minor PRs are auto-merged by the
+# daily-workspace-dependency-maintenance cron (Ria Sunn) after CI passes;
+# majors are escalated to John, never auto-merged or deployed by the bot.
 version: 2
 updates:
   - package-ecosystem: npm
