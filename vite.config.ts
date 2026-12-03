@@ -39,7 +39,7 @@ export default defineConfig({
       srcDirectory: 'src',
     }),
     viteReact(),
-    nitro(nitroOutputDir ? { output: { dir: nitroOutputDir } } : {}),
+    nitro({ traceDeps: ['postgres'], ...(nitroOutputDir ? { output: { dir: nitroOutputDir } } : {}) }),
   ],
   build: {
     rollupOptions: {

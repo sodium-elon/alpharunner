@@ -4,8 +4,14 @@ import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { resolve } from 'node:path'
 import { once } from 'node:events'
+import { createRequire } from 'node:module'
+import { pathToFileURL } from 'node:url'
 
 const output = resolve(process.argv[2])
+// Importing the packaged driver is inert: no client or database connection is created.
+const require = createRequire(resolve(output, 'server/index.mjs'))
+const { default: postgres } = await import(pathToFileURL(require.resolve('postgres')).href)
+assert.equal(typeof postgres, 'function')
 let logs = ''
 const child = spawn(process.execPath, [resolve(output, 'server/index.mjs')], {
   cwd: output,
