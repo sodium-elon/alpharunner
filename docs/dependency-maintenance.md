@@ -27,12 +27,12 @@ commands as part of dependency validation.
 - ESLint 10 requires intentional error boundaries. `SanitizedError` discards
   potentially secret-bearing causes; tests assert that upstream secrets and causes
   are not retained. Do not fix lint by attaching raw environment/Garmin errors.
-- December 4 registry and strict-resolution checks admit lucide-react 1.86.0,
-  tailwind-merge 3.7.3, globals 17.15.0, Storybook 11.0.1 (including its React/Vite
-  adapter), React/Vite plugin 6.3.1, and Vite 8.4.1 under the unchanged
-  1440-minute release-age policy. Newer lucide-react 1.87.0, Storybook 11.0.2,
-  and shadcn 4.24.0 are still too young at this check; retain the highest mature
-  supported release.
+- December 5 registry and strict-resolution checks admit lucide-react 1.87.0,
+  shadcn 4.24.0, and Storybook 11.0.2 (including its React/Vite adapter), alongside
+  tailwind-merge 3.7.3, globals 17.15.0, React/Vite plugin 6.3.1, and Vite 8.4.1
+  under the unchanged 1440-minute release-age policy. Newer shadcn 4.24.1,
+  lefthook 2.3.1, and MSW 3.0.9 are still too young at this check; retain the
+  highest mature supported release.
   Query publication times and retry strict resolution every daily run, including
   these held packages. These are time-bounded holds, not permanent exclusions.
   TypeScript 6.0.3 remains the highest stable compiler admitted by the freshly
