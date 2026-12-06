@@ -27,16 +27,19 @@ commands as part of dependency validation.
 - ESLint 10 requires intentional error boundaries. `SanitizedError` discards
   potentially secret-bearing causes; tests assert that upstream secrets and causes
   are not retained. Do not fix lint by attaching raw environment/Garmin errors.
-- December 5 registry and strict-resolution checks admit lucide-react 1.87.0,
-  shadcn 4.24.0, and Storybook 11.0.2 (including its React/Vite adapter), alongside
-  tailwind-merge 3.7.3, globals 17.15.0, React/Vite plugin 6.3.1, and Vite 8.4.1
-  under the unchanged 1440-minute release-age policy. Newer shadcn 4.24.1,
-  lefthook 2.3.1, and MSW 3.0.9 are still too young at this check; retain the
-  highest mature supported release.
-  Query publication times and retry strict resolution every daily run, including
-  these held packages. These are time-bounded holds, not permanent exclusions.
+- December 6 registry and strict-resolution checks admit shadcn 4.24.1,
+  lefthook 2.3.1, and MSW 3.0.9 under the unchanged 1440-minute release-age
+  policy. Regenerate the browser worker with the installed MSW release.
+  Lucide React 1.88.0 and the newly published TanStack router/start/devtools
+  releases remain too young at this check; retain the highest mature supported
+  releases. Query publication times and retry strict resolution every daily run,
+  including these held packages. These are time-bounded holds, not permanent exclusions.
   TypeScript 6.0.3 remains the highest stable compiler admitted by the freshly
   queried typescript-eslint 8.74.0 `<6.1.0` peer; revisit when that range widens.
+  Refresh transitive minimatch 11 to 11.0.10 within its existing parent ranges
+  for GHSA-3924-r96c-gp9w. Older minimatch 10/glob 13/esbuild 0.18 branches
+  remain constrained by current upstream parents; do not force incompatible
+  major overrides. Revisit those parent releases and advisories daily.
   Never add age exemptions to make an update succeed. Keep original `allowBuilds`
   and release-age policy; review any automatic pnpm policy edits before accepting
   a lockfile.
