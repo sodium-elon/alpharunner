@@ -27,13 +27,14 @@ commands as part of dependency validation.
 - ESLint 10 requires intentional error boundaries. `SanitizedError` discards
   potentially secret-bearing causes; tests assert that upstream secrets and causes
   are not retained. Do not fix lint by attaching raw environment/Garmin errors.
-- December 6 registry and strict-resolution checks admit shadcn 4.24.1,
-  lefthook 2.3.1, and MSW 3.0.9 under the unchanged 1440-minute release-age
-  policy. Regenerate the browser worker with the installed MSW release.
-  Lucide React 1.88.0 and the newly published TanStack router/start/devtools
-  releases remain too young at this check; retain the highest mature supported
-  releases. Query publication times and retry strict resolution every daily run,
-  including these held packages. These are time-bounded holds, not permanent exclusions.
+- December 7 registry and strict-resolution checks admit Lucide React 1.88.0,
+  TanStack router 1.171.0, router-devtools 1.167.5, and Start 1.170.1 under the
+  unchanged 1440-minute release-age policy. MSW remains 3.0.9 with its matching
+  generated browser worker. Geist 5.3.1, simple-icons 16.40.0, Stylistic 6.0.2,
+  and Query devtools 5.108.6 remain too young at this check; retain the highest
+  mature supported releases. Query publication times and retry strict resolution
+  every daily run, including these held packages. These are time-bounded holds,
+  not permanent exclusions.
   TypeScript 6.0.3 remains the highest stable compiler admitted by the freshly
   queried typescript-eslint 8.74.0 `<6.1.0` peer; revisit when that range widens.
   Refresh transitive minimatch 11 to 11.0.10 within its existing parent ranges
