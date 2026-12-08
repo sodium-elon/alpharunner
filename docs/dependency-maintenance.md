@@ -27,16 +27,17 @@ commands as part of dependency validation.
 - ESLint 10 requires intentional error boundaries. `SanitizedError` discards
   potentially secret-bearing causes; tests assert that upstream secrets and causes
   are not retained. Do not fix lint by attaching raw environment/Garmin errors.
-- December 7 registry and strict-resolution checks admit Lucide React 1.88.0,
-  TanStack router 1.171.0, router-devtools 1.167.5, and Start 1.170.1 under the
-  unchanged 1440-minute release-age policy. MSW remains 3.0.9 with its matching
-  generated browser worker. Geist 5.3.1, simple-icons 16.40.0, Stylistic 6.0.2,
-  and Query devtools 5.108.6 remain too young at this check; retain the highest
-  mature supported releases. Query publication times and retry strict resolution
-  every daily run, including these held packages. These are time-bounded holds,
-  not permanent exclusions.
+- December 8 registry and strict-resolution checks admit Geist 5.3.1,
+  simple-icons 16.40.0, Stylistic 6.0.2, and Query devtools 5.108.6 under the
+  unchanged 1440-minute release-age policy. The previously verified Lucide and
+  TanStack releases remain supported. MSW remains 3.0.9 with its matching
+  generated browser worker; 3.0.10 is still too young. Storybook 11.0.3,
+  Stylistic 6.1.0, lefthook 2.3.2 and typescript-eslint 8.75.0 are also too young
+  at this check. Query publication times and retry strict resolution every daily
+  run, including these held packages. These are time-bounded holds, not permanent
+  exclusions.
   TypeScript 6.0.3 remains the highest stable compiler admitted by the freshly
-  queried typescript-eslint 8.74.0 `<6.1.0` peer; revisit when that range widens.
+  queried typescript-eslint 8.75.0 `<6.1.0` peer; revisit when that range widens.
   Refresh transitive minimatch 11 to 11.0.10 within its existing parent ranges
   for GHSA-3924-r96c-gp9w. Older minimatch 10/glob 13/esbuild 0.18 branches
   remain constrained by current upstream parents; do not force incompatible
