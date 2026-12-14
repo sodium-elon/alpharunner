@@ -27,15 +27,16 @@ commands as part of dependency validation.
 - ESLint 10 requires intentional error boundaries. `SanitizedError` discards
   potentially secret-bearing causes; tests assert that upstream secrets and causes
   are not retained. Do not fix lint by attaching raw environment/Garmin errors.
-- December 8 registry and strict-resolution checks admit Geist 5.3.1,
-  simple-icons 16.40.0, Stylistic 6.0.2, and Query devtools 5.108.6 under the
-  unchanged 1440-minute release-age policy. The previously verified Lucide and
-  TanStack releases remain supported. MSW remains 3.0.9 with its matching
-  generated browser worker; 3.0.10 is still too young. Storybook 11.0.3,
-  Stylistic 6.1.0, lefthook 2.3.2 and typescript-eslint 8.75.0 are also too young
-  at this check. Query publication times and retry strict resolution every daily
-  run, including these held packages. These are time-bounded holds, not permanent
-  exclusions.
+- December 14 registry checks admit the current stable Lucide 1.91.0,
+  postgres 4.3.0, simple-icons 16.41.0, Query devtools 5.108.7, Vite 8.4.2,
+  ESLint 10.17.0, Storybook 11.0.5, Stylistic 6.1.0, lefthook 2.3.2,
+  MSW 3.0.10, tsx 4.23.16, Node types 26.6.12, and typescript-eslint 8.75.0
+  under the unchanged 1440-minute release-age policy. Regenerate and verify the
+  matching MSW browser worker. Re-query publication times and compatibility
+  every daily run; previous release-age holds are no longer exclusions.
+  Nitro's latest tag remains an RC; keep the reviewed exact RC rather than
+  adopting an unrelated prerelease. The stable 3.0.0 peer supports Vite 7 only,
+  not this application's Vite 8; recheck stable releases and peers daily.
   TypeScript 6.0.3 remains the highest stable compiler admitted by the freshly
   queried typescript-eslint 8.75.0 `<6.1.0` peer; revisit when that range widens.
   Refresh transitive minimatch 11 to 11.0.10 within its existing parent ranges
