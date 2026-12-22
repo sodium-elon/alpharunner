@@ -1,6 +1,6 @@
 {
   "name": "alpharunner",
-  "version": "0.1.25",
+  "version": "0.1.26",
   "private": true,
   "description": "AlphaRunner MVP - dashboard and control center for tracking runs",
   "type": "module",
@@ -83,7 +83,7 @@
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
     "lefthook": "2.3.3",
-    "msw": "^3.0.12",
+    "msw": "^3.0.13",
     "storybook": "^11.0.7",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
