@@ -15,9 +15,12 @@ commands as part of dependency validation.
   6.0.3 is supported by typescript-eslint 8.73 (`>=4.8.4 <6.1.0`). `paths` values remain
   relative to tsconfig.json; deprecated `baseUrl` is unnecessary. Recheck compiler
   peers before moving to TypeScript 7; do not suppress deprecation diagnostics.
-- Nitro `3.0.261103-rc` is the reviewed Vite-8-compatible release. Earlier
-  `3.0.1-alpha.1`/`.2` were not a satisfactory peer-compatible solution. Revisit
-  this exact pin when a newer supported release passes peers and the full build.
+- Nitro `3.0.26122300` is the current stable Vite-8-compatible release, replacing
+  the previously reviewed `3.0.261103-rc`. December 26 strict-peer resolution,
+  a fresh private-store frozen install, all canonical checks and the isolated
+  node-server build passed. Its Node `>=22.22.0` requirement matches the former
+  RC and is satisfied by the verification Node 24.12.0. Recheck stable releases
+  and compatibility daily; do not adopt unrelated prereleases.
 - MSW 3 uses `onUnhandledFrame`; TanStack Start server functions use `.validator()`.
   Regenerate the tracked browser worker with `pnpm exec msw init public --save`
   whenever MSW changes. The worker-parity regression compares the served asset
@@ -34,11 +37,12 @@ commands as part of dependency validation.
   under the unchanged 1440-minute release-age policy. Regenerate and verify the
   matching MSW browser worker. Re-query publication times and compatibility
   every daily run; previous release-age holds are no longer exclusions.
-  Nitro's latest tag remains an RC; keep the reviewed exact RC rather than
-  adopting an unrelated prerelease. The stable 3.0.0 peer supports Vite 7 only,
-  not this application's Vite 8; recheck stable releases and peers daily.
+  At that December 14 recheck Nitro's latest tag was still an RC; the December 26
+  stable migration above supersedes that temporary hold. The older stable 3.0.0
+  supported Vite 7 only, not this application's Vite 8. Recheck current stable
+  releases and peers daily.
   TypeScript 6.0.3 remains the highest stable compiler admitted by the freshly
-  queried typescript-eslint 8.75.0 `<6.1.0` peer; revisit when that range widens.
+  queried typescript-eslint 8.77.0 `<6.1.0` peer; revisit when that range widens.
   Refresh transitive minimatch 11 to 11.0.10 within its existing parent ranges
   for GHSA-3924-r96c-gp9w. Older minimatch 10/glob 13/esbuild 0.18 branches
   remain constrained by current upstream parents; do not force incompatible
