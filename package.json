@@ -1,6 +1,6 @@
 {
   "name": "alpharunner",
-  "version": "0.1.33",
+  "version": "0.1.34",
   "private": true,
   "description": "AlphaRunner MVP - dashboard and control center for tracking runs",
   "type": "module",
@@ -70,7 +70,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@storybook/react-vite": "^11.1.0",
+    "@storybook/react-vite": "^11.1.1",
     "@stylistic/eslint-plugin": "6.1.1",
     "@tanstack/react-query-devtools": "^5.109.0",
     "@types/node": "^26.6.12",
@@ -84,7 +84,7 @@
     "globals": "^17.15.1",
     "lefthook": "2.3.3",
     "msw": "^3.0.13",
-    "storybook": "^11.1.0",
+    "storybook": "^11.1.1",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",
